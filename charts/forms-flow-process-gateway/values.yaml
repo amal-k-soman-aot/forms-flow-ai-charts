@@ -50,6 +50,15 @@ configuration:
   ## Comma-separated engine adapters
   adapters: camunda
   camundaUrlPrefix: /engine-rest-ext/v1
+  logFormat: "auto"
+  logFileEnabled: false 
+  logFilePath: "logs/process_gateway.log"
+  logFileMaxBytes: "10485760"
+  logFileBackupCount: "30"
+  logFileRotationWhen: "midnight"
+  fastapiEnv: "production"
+  projectName: "forms-flow-process-gateway"
+  
 
 ## @param proxyPath Path the web app calls the gateway under; nginx strips it
 proxyPath: /gatewayapi

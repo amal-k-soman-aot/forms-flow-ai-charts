@@ -122,13 +122,13 @@ spec:
           env:
           - name: MINIO_ROOT_USER
             valueFrom:
-              configMapKeyRef:
-                key: OFFLINE_STORE_ROOT_USER
-                name: "{{ .Values.formsflow.configmap }}"
+              secretKeyRef:
+                key: MINIO_ROOT_USER
+                name: "{{ .Values.formsflow.secret }}"
           - name: MINIO_ROOT_PASSWORD
             valueFrom:
               secretKeyRef:
-                key: OFFLINE_STORE_ROOT_PASSWORD
+                key: MINIO_ROOT_PASSWORD
                 name: "{{ .Values.formsflow.secret }}"
           {{- if .Values.extraEnvVars }}
           {{- include "common.tplvalues.render" (dict "value" .Values.extraEnvVars "context" $) | nindent 10 }}

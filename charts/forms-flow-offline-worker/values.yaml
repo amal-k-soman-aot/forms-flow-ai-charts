@@ -176,5 +176,11 @@ sidecars: []
 resourcesPreset: "none"
 ## @param resources forms-flow-offline-worker container requests and limits
 resources:
-  requests: {cpu: 100m, memory: 256Mi}
-  limits: {memory: 1Gi}
+  requests: 
+    cpu: 100m
+    memory: 256Mi
+  limits: 
+    cpu: 500m
+    memory: 1Gi
+natsUser: "offline-worker"
+objectstoreAccessKey: "offline-worker"

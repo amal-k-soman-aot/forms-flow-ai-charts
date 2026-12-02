@@ -60,13 +60,16 @@ persistence:
 ## forms-flow-queue-init: creates or updates the streams and the worker's
 ## consumers (a Helm hook Job, after every install and upgrade of this chart).
 ## Runs the webapi image.
-init:
+natsUser: "offline-setup"
+natsPassword: ""
+
+init-job:
   enabled: true
   name: forms-flow-queue-init
   image:
     registry: docker.io
     repository: formsflow/forms-flow-webapi-ee
-    tag: v7.3.1
+    tag: v8.4.0
     pullPolicy: IfNotPresent
   backoffLimit: 6
   ## @param init.activeDeadlineSeconds Seconds the Job may run in all (empty: no limit)

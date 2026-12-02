@@ -345,7 +345,7 @@ spec:
           - name: OFFLINE_TRACE_ENABLED
             valueFrom:
               configMapKeyRef:
-                key: OFFLINE_TRACE_ENABLED
+                key: OFFLINE_WORKER_TRACE_ENABLED
                 name: "{{ .Values.formsflow.configmap }}"
           - name: OFFLINE_QUEUE_MAX_HOURS
             valueFrom:
@@ -360,17 +360,17 @@ spec:
           - name: OFFLINE_STORE_BUCKET
             valueFrom:
               configMapKeyRef:
-                key: OFFLINE_STORE_BUCKET
+                key: OFFLINE_OBJECTSTORE_BUCKET_NAME
                 name: "{{ .Values.formsflow.configmap }}"
           - name: OFFLINE_STORE_ENDPOINT_URL
             valueFrom:
               configMapKeyRef:
-                key: OFFLINE_STORE_ENDPOINT_URL
+                key: OFFLINE_OBJECTSTORE_ENDPOINT_URL
                 name: "{{ .Values.formsflow.configmap }}"
           - name: OFFLINE_STORE_REGION
             valueFrom:
               configMapKeyRef:
-                key: OFFLINE_STORE_REGION
+                key: OFFLINE_OBJECTSTORE_REGION
                 name: "{{ .Values.formsflow.configmap }}"
           - name: NATS_URL
             valueFrom:
@@ -380,13 +380,28 @@ spec:
           - name: NATS_PASSWORD
             valueFrom:
               secretKeyRef:
-                key: OFFLINE_NATS_WORKER_PASSWORD
+                key: OFFLINE_WORKER_NATS_PASSWORD
                 name: "{{ .Values.formsflow.secret }}"
           - name: OFFLINE_STORE_SECRET_KEY
             valueFrom:
               secretKeyRef:
-                key: OFFLINE_STORE_WORKER_SECRET
+                key: OFFLINE_OBJECTSTORE_SECRET_KEY_FOR_OFFLINE_WORKER
                 name: "{{ .Values.formsflow.secret }}"
+          - name: OFFLINE_STORE_ACCESS_KEY
+            valueFrom:
+              secretKeyRef:
+                key: OFFLINE_OBJECTSTORE_ACCESS_KEY_FOR_OFFLINE_WORKER
+                name: "{{ .Values.formsflow.secret }}"
+          - name: OFFLINE_WORKER_CLIENT_SECRET
+            valueFrom:
+              secretKeyRef:
+                key: OFFLINE_WORKER_CLIENT_SECRET
+                name: "{{ .Values.formsflow.secret }}" 
+          - name: OFFLINE_WORKER_SIGNING_KEY
+            valueFrom:
+              secretKeyRef:
+                key: OFFLINE_WORKER_SIGNING_KEY
+                name: "{{ .Values.formsflow.secret }}"          
           # The app link for task links and emails.
           - name: WEB_BASE_URL
             valueFrom:

@@ -20,6 +20,9 @@ forms-flow-api:
   service:
     name: forms-flow-api
     port: "5000"
+  logRotationWhen: "midnight"
+  logRotationInterval: "1"
+  logBackupCount: "7"
 forms-flow-documents-api:
   service:
     name: forms-flow-documents-api
@@ -94,6 +97,7 @@ forms-flow-web:
 ## Service names must match the charts' fullnameOverride.
 ## Generate the passwords and secrets with: openssl rand -hex 24
 forms-flow-queue:
+  
   service:
     name: forms-flow-queue
     port: "4222"
@@ -109,12 +113,14 @@ forms-flow-objectstore:
     port: "9000"
   bucket: formsflow-offline
   region: us-east-1
-  rootUser: offline-admin
+  rootUser: ""
   rootPassword: ""
 forms-flow-bridge:
   # Its queue password and its object store secret.
+  natsUser: ""
   natsPassword: ""
-  storeSecret: ""
+  objectStoreSecret: ""
+  objectstoreAccessKey: ""
   # The viewer's trace of each form (bridge and worker).
   traceEnabled: true
 forms-flow-edge:
@@ -127,6 +133,8 @@ forms-flow-offline-worker:
   # The Keycloak client the worker signs in with (API, gateway, BPM check it).
   clientid: forms-flow-offline-worker
   # Change it when replacing the keys.
+  objectstoreAccessKey: ""
+
   keyId: offline-worker-1
   # Public half of the worker's signing key (PEM, line breaks as \n), checked
   # by the API, gateway and BPM. Empty: no "on behalf of" token is accepted.
@@ -141,7 +149,9 @@ forms-flow-offline-worker:
   customSubmissionEnabled: false
   # Its queue password and its object store secret.
   natsPassword: ""
-  storeSecret: ""
+  objectStoreSecretKey: ""
+  clientSecret: ""
+  traceEnabled: true
 forms-flow-queue-ui:
   # Queue password of the viewer. Optional: empty and it cannot sign in.
   natsPassword: ""

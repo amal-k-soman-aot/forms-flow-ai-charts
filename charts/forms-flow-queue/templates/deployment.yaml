@@ -109,17 +109,17 @@ spec:
           - name: BRIDGE_PASSWORD
             valueFrom:
               secretKeyRef:
-                key: OFFLINE_NATS_BRIDGE_PASSWORD
+                key: OFFLINE_BRIDGE_NATS_PASSWORD
                 name: "{{ .Values.formsflow.secret }}"
           - name: WORKER_PASSWORD
             valueFrom:
               secretKeyRef:
-                key: OFFLINE_NATS_WORKER_PASSWORD
+                key: OFFLINE_WORKER_NATS_PASSWORD
                 name: "{{ .Values.formsflow.secret }}"
           - name: VIEWER_PASSWORD
             valueFrom:
               secretKeyRef:
-                key: OFFLINE_NATS_VIEWER_PASSWORD
+                key: OFFLINE_VIEWER_NATS_PASSWORD
                 name: "{{ .Values.formsflow.secret }}"
           {{- if .Values.extraEnvVars }}
           {{- include "common.tplvalues.render" (dict "value" .Values.extraEnvVars "context" $) | nindent 10 }}

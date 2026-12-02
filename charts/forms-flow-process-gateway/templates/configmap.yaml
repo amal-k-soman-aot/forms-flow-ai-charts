@@ -18,3 +18,12 @@ data:
   ENGINE_CONFIG_FILE: {{ $c.engineConfigFile | quote }}
   GATEWAY_ADAPTERS: {{ $c.adapters | quote }}
   CAMUNDA_URL_PREFIX: {{ $c.camundaUrlPrefix | quote }}
+  LOG_FORMAT: {{ .Values.logging.logFormat | quote }}
+  LOG_FILE_ENABLED: {{ .Values.logging.logFileEnabled | quote }}
+  LOG_FILE_PATH: {{ .Values.logging.logFilePath | quote }}
+  LOG_FILE_MAX_BYTES: {{ .Values.logging.logFileMaxBytes | quote }}
+  LOG_FILE_BACKUP_COUNT: {{ .Values.logging.logFileBackupCount | quote }}
+  LOG_FILE_ROTATION_WHEN: {{ .Values.logging.logFileRotationWhen | quote }}
+  FASTAPI_ENV: {{ .Values.configuration.fastapiEnv | quote }}
+  PROJECT_NAME: {{ .Values.configuration.projectName | quote }}
+  

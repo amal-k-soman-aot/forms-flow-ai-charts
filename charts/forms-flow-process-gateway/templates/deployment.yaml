@@ -201,6 +201,61 @@ spec:
               configMapKeyRef:
                 key: OFFLINE_REPLAY_REDIS_URL
                 name: "{{ .Values.formsflow.configmap }}"
+          - name: LOG_FORMAT
+            valueFrom:
+              configMapKeyRef:
+                key: LOG_FORMAT
+                name: "{{ .Chart.Name }}"
+          - name: FASTAPI_ENV
+            valueFrom:
+              configMapKeyRef:
+                key: FASTAPI_ENV
+                name: "{{ .Chart.Name }}"
+          - name: PROJECT_NAME
+            valueFrom:
+              configMapKeyRef:
+                key: PROJECT_NAME
+                name: "{{ .Chart.Name }}"
+          - name: LOG_FILE_PATH
+            valueFrom:
+              configMapKeyRef:
+                key: LOG_FILE_PATH
+                name: "{{ .Chart.Name }}"
+          - name: LOG_FILE_MAX_BYTES
+            valueFrom:
+              configMapKeyRef:
+                key: LOG_FILE_MAX_BYTES
+                name: "{{ .Chart.Name }}"
+          - name: LOG_FILE_BACKUP_COUNT
+            valueFrom:
+              configMapKeyRef:
+                key: LOG_FILE_BACKUP_COUNT
+                name: "{{ .Chart.Name }}"
+          - name: LOG_FILE_ROTATION_WHEN
+            valueFrom:
+              configMapKeyRef:
+                key: LOG_FILE_ROTATION_WHEN
+                name: "{{ .Chart.Name }}"
+          - name: LOG_FILE_ENABLED
+            valueFrom:
+              configMapKeyRef:
+                key: LOG_FILE_ENABLED
+                name: "{{ .Chart.Name }}"
+          - name: OFFLINE_WORKER_PUBLIC_KEY
+            valueFrom:
+              configMapKeyRef:
+                key: OFFLINE_WORKER_PUBLIC_KEY
+                name: "{{ .Values.formsflow.configmap }}"
+          - name: OFFLINE_WORKER_CLIENT_ID
+            valueFrom:
+              configMapKeyRef:
+                key: OFFLINE_WORKER_CLIENT_ID
+                name: "{{ .Values.formsflow.configmap }}"
+          - name: OFFLINE_REPLAY_REDIS_URL
+            valueFrom:
+              configMapKeyRef:
+                key: JWT_OIDC_CLIENT_ID
+                name: "{{ .Values.formsflow.configmap }}"      
           {{- if .Values.extraEnvVars }}
           {{- include "common.tplvalues.render" (dict "value" .Values.extraEnvVars "context" $) | nindent 10 }}
           {{- end }}

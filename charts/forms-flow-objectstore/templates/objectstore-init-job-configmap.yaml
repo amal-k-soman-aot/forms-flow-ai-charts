@@ -1,12 +1,12 @@
-{{- if .Values.init.enabled }}
+{{- if .Values.init-job.enabled }}
 # Retention for the forms-flow-objectstore-init Job (objectstore-init-job.yaml).
 # A hook like the Job, so it exists before the Job reads it.
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ .Values.init.name }}
+  name: {{ .Values.init-job.name }}
   namespace: {{ include "common.names.namespace" . | quote }}
-  labels: {{- include "forms-flow-objectstore.labels" (dict "name" .Values.init.name "component" "objectstore-init" "context" $) | nindent 4 }}
+  labels: {{- include "forms-flow-objectstore.labels" (dict "name" .Values.init-job.name "component" "objectstore-init-job" "context" $) | nindent 4 }}
   annotations:
     helm.sh/hook: post-install,post-upgrade
     helm.sh/hook-weight: "-5"
@@ -15,7 +15,7 @@ data:
   # large/ (big answers) is removed after KEEP_DAYS days: must be more than
   # forms-flow-queue.maxWaitDays plus maxHours in days (forms-flow-ai), checked
   # by setup.sh.
-  KEEP_DAYS: {{ .Values.init.keepDays | quote }}
+  KEEP_DAYS: {{ .Values.init-job.keepDays | quote }}
   # pending/ (forms received while the queue was away).
-  KEEP_PENDING_DAYS: {{ .Values.init.keepPendingDays | quote }}
+  KEEP_PENDING_DAYS: {{ .Values.init-job.keepPendingDays | quote }}
 {{- end }}

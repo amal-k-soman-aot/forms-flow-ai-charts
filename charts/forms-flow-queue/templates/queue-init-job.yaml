@@ -1,10 +1,10 @@
-{{- if .Values.init.enabled }}
-{{- $j := .Values.init }}
+{{- if .Values.init-job.enabled }}
+{{- $j := .Values.init-job }}
 {{- $queue := include "common.names.fullname" . }}
-# forms-flow-queue-init: creates or updates the queue's streams and the
+# forms-flow-queue-init-job: creates or updates the queue's streams and the
 # worker's consumers, then stops. A Helm hook: it runs again after every
 # install and upgrade of this chart (safe to run again), once the queue is
-# up. Settings: queue-init-configmap.yaml. Runs the webapi image.
+# up. Settings: queue-init-job-configmap.yaml. Runs the webapi image.
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -13,7 +13,7 @@ metadata:
   {{- /* Its own app.kubernetes.io/name, so the Service never selects its pod. */}}
   {{- $labels := include "common.tplvalues.merge" ( dict "values" ( list (dict "app.kubernetes.io/name" $j.name) .Values.commonLabels ) "context" . ) }}
   labels: {{- include "common.labels.standard" ( dict "customLabels" $labels "context" $ ) | nindent 4 }}
-    app.kubernetes.io/component: queue-init
+    app.kubernetes.io/component: queue-init-job
   annotations:
     helm.sh/hook: post-install,post-upgrade
     helm.sh/hook-weight: "0"
@@ -34,9 +34,9 @@ spec:
     metadata:
       {{- $podLabels := include "common.tplvalues.merge" ( dict "values" ( list (dict "app.kubernetes.io/name" $j.name) $j.podLabels .Values.commonLabels ) "context" . ) }}
       labels: {{- include "common.labels.standard" ( dict "customLabels" $podLabels "context" $ ) | nindent 8 }}
-        app.kubernetes.io/component: queue-init
+        app.kubernetes.io/component: queue-init-job
       annotations:
-        checksum/configuration: {{ include (print $.Template.BasePath "/queue-init-configmap.yaml") . | sha256sum }}
+        checksum/configuration: {{ include (print $.Template.BasePath "/queue-init-job-configmap.yaml") . | sha256sum }}
         {{- if $j.podAnnotations }}
         {{- include "common.tplvalues.render" (dict "value" $j.podAnnotations "context" $) | nindent 8 }}
         {{- end }}

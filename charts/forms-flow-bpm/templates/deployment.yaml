@@ -354,11 +354,21 @@ spec:
             configMapKeyRef:
               key: OFFLINE_WORKER_PUBLIC_KEY
               name: "{{ .Values.formsflow.configmap }}"
+        - name: OFFLINE_WORKER_CLIENT_ID
+          valueFrom:
+            configMapKeyRef:
+              key: OFFLINE_WORKER_CLIENT_ID
+              name: "{{ .Values.formsflow.configmap }}"
         - name: OFFLINE_REPLAY_REDIS_URL
           valueFrom:
             configMapKeyRef:
               key: OFFLINE_REPLAY_REDIS_URL
               name: "{{ .Values.formsflow.configmap }}"
+        - name: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE
+          valueFrom:
+            configMapKeyRef:
+              key: MANAGEMENT_ENDPOINTS_WEB_EXPOSURE
+              name: "{{ .Chart.Name }}"
           {{- if .Values.extraEnvVars }}
           {{- include "common.tplvalues.render" (dict "value" .Values.extraEnvVars "context" $) | nindent 8 }}
           {{- end }}

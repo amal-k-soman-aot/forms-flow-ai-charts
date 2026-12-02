@@ -1,13 +1,13 @@
-{{- if .Values.init.enabled }}
-{{- $j := .Values.init }}
+{{- if .Values.init-job.enabled }}
+{{- $j := .Values.init-job }}
 {{- $store := include "common.names.fullname" . }}
 {{- $image := $j.image | default .Values.image }}
-# forms-flow-objectstore-init: creates the bucket, its clean-up rules and the
+# forms-flow-objectstore-init-job: creates the bucket, its clean-up rules and the
 # bridge and worker users (/setup.sh in the objectstore image), then stops.
 # A Helm hook: it runs again after every install and upgrade of this chart,
 # and Helm removes it once it succeeds
 # (safe to run again), so changed store secrets always reach the store.
-# Settings: objectstore-init-configmap.yaml.
+# Settings: objectstore-init-job-configmap.yaml.
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -16,7 +16,7 @@ metadata:
   {{- /* Its own app.kubernetes.io/name, so the Service never selects its pod. */}}
   {{- $labels := include "common.tplvalues.merge" ( dict "values" ( list (dict "app.kubernetes.io/name" $j.name) .Values.commonLabels ) "context" . ) }}
   labels: {{- include "common.labels.standard" ( dict "customLabels" $labels "context" $ ) | nindent 4 }}
-    app.kubernetes.io/component: objectstore-init
+    app.kubernetes.io/component: objectstore-init-job
   annotations:
     helm.sh/hook: post-install,post-upgrade
     helm.sh/hook-weight: "0"
@@ -37,9 +37,9 @@ spec:
     metadata:
       {{- $podLabels := include "common.tplvalues.merge" ( dict "values" ( list (dict "app.kubernetes.io/name" $j.name) $j.podLabels .Values.commonLabels ) "context" . ) }}
       labels: {{- include "common.labels.standard" ( dict "customLabels" $podLabels "context" $ ) | nindent 8 }}
-        app.kubernetes.io/component: objectstore-init
+        app.kubernetes.io/component: objectstore-init-job
       annotations:
-        checksum/configuration: {{ include (print $.Template.BasePath "/objectstore-init-configmap.yaml") . | sha256sum }}
+        checksum/configuration: {{ include (print $.Template.BasePath "/objectstore-init-job-configmap.yaml") . | sha256sum }}
         {{- if $j.podAnnotations }}
         {{- include "common.tplvalues.render" (dict "value" $j.podAnnotations "context" $) | nindent 8 }}
         {{- end }}
@@ -82,7 +82,7 @@ spec:
         {{- end }}
       containers:
         - name: {{ $j.name }}
-          # The objectstore image (it has /setup.sh and mc); init.image to use another.
+          # The objectstore image (it has /setup.sh and mc); init-job.image to use another.
           image: {{ include "forms-flow-objectstore.images.image" (dict "image" $image "context" $) }}
           imagePullPolicy: {{ $image.pullPolicy | quote }}
           {{- if $j.containerSecurityContext.enabled }}
@@ -101,12 +101,12 @@ spec:
           - name: STORE_URL
             valueFrom:
               configMapKeyRef:
-                key: OFFLINE_STORE_ENDPOINT_URL
+                key: OFFLINE_OBJECTSTORE_ENDPOINT_URL
                 name: "{{ .Values.formsflow.configmap }}"
           - name: BUCKET
             valueFrom:
               configMapKeyRef:
-                key: OFFLINE_STORE_BUCKET
+                key: OFFLINE_OBJECTSTORE_BUCKET_NAME
                 name: "{{ .Values.formsflow.configmap }}"
           - name: MAX_WAIT_DAYS
             valueFrom:
@@ -120,23 +120,23 @@ spec:
                 name: "{{ .Values.formsflow.configmap }}"
           - name: ROOT_USER
             valueFrom:
-              configMapKeyRef:
-                key: OFFLINE_STORE_ROOT_USER
-                name: "{{ .Values.formsflow.configmap }}"
+              secretKeyRef:
+                key: OFFLINE_OBJECTSTORE_ROOT_USER
+                name: "{{ .Values.formsflow.secret }}"
           - name: ROOT_PASSWORD
             valueFrom:
               secretKeyRef:
-                key: OFFLINE_STORE_ROOT_PASSWORD
+                key: OFFLINE_OBJECTSTORE_ROOT_PASSWORD
                 name: "{{ .Values.formsflow.secret }}"
           - name: BRIDGE_SECRET
             valueFrom:
               secretKeyRef:
-                key: OFFLINE_STORE_BRIDGE_SECRET
+                key: OFFLINE_OBJECTSTORE_SECRET_KEY_FOR_BRIDGE
                 name: "{{ .Values.formsflow.secret }}"
           - name: WORKER_SECRET
             valueFrom:
               secretKeyRef:
-                key: OFFLINE_STORE_WORKER_SECRET
+                key: OFFLINE_OBJECTSTORE_SECRET_KEY_FOR_OFFLINE_WORKER
                 name: "{{ .Values.formsflow.secret }}"
           {{- if $j.extraEnvVars }}
           {{- include "common.tplvalues.render" (dict "value" $j.extraEnvVars "context" $) | nindent 10 }}

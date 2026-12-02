@@ -108,28 +108,33 @@ spec:
           - name: OFFLINE_TRACE_ENABLED
             valueFrom:
               configMapKeyRef:
-                key: OFFLINE_TRACE_ENABLED
+                key: OFFLINE_BRIDGE_TRACE_ENABLED
                 name: "{{ .Values.formsflow.configmap }}"
           - name: OFFLINE_STORE_BUCKET
             valueFrom:
               configMapKeyRef:
-                key: OFFLINE_STORE_BUCKET
+                key: OFFLINE_OBJECTSTORE_BUCKET_NAME
                 name: "{{ .Values.formsflow.configmap }}"
           - name: OFFLINE_STORE_ENDPOINT_URL
             valueFrom:
               configMapKeyRef:
-                key: OFFLINE_STORE_ENDPOINT_URL
+                key: OFFLINE_OBJECTSTORE_ENDPOINT_URL
                 name: "{{ .Values.formsflow.configmap }}"
           - name: OFFLINE_STORE_REGION
             valueFrom:
               configMapKeyRef:
-                key: OFFLINE_STORE_REGION
+                key: OFFLINE_OBJECTSTORE_REGION
                 name: "{{ .Values.formsflow.configmap }}"
           - name: OFFLINE_STORE_SECRET_KEY
             valueFrom:
               secretKeyRef:
-                key: OFFLINE_STORE_BRIDGE_SECRET
+                key: OFFLINE_OBJECTSTORE_SECRET_KEY_FOR_BRIDGE
                 name: "{{ .Values.formsflow.secret }}"
+          - name: OFFLINE_STORE_ACCESS_KEY
+            valueFrom:
+              secretKeyRef:
+                key: OFFLINE_OBJECTSTORE_ACCESS_KEY_FOR_BRIDGE
+                name: "{{ .Values.formsflow.secret }}"                
           # Keycloak, as for forms-flow-api.
           - name: JWT_OIDC_WELL_KNOWN_CONFIG
             valueFrom:
@@ -151,6 +156,16 @@ spec:
               secretKeyRef:
                 key: WEB_CLIENTID
                 name: "{{ .Values.formsflow.secret }}"
+          - name: JWT_OIDC_ALGORITHMS
+            valueFrom:
+              configMapKeyRef:
+                key: KEYCLOAK_JWT_OIDC_ALGORITHMS
+                name: "{{ .Values.formsflow.configmap }}"
+          - name: JWT_OIDC_JWKS_CACHE_TIMEOUT
+            valueFrom:
+              configMapKeyRef:
+                key: KEYCLOAK_JWT_OIDC_JWKS_CACHE_TIMEOUT
+                name: "{{ .Values.formsflow.configmap }}"      
           {{- if .Values.extraEnvVars }}
           {{- include "common.tplvalues.render" (dict "value" .Values.extraEnvVars "context" $) | nindent 10 }}
           {{- end }}

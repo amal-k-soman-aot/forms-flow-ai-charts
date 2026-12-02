@@ -1,19 +1,19 @@
-{{- if .Values.init.enabled }}
-{{- $s := .Values.init.streams }}
+{{- if .Values.init-job.enabled }}
+{{- $s := .Values.init-job.streams }}
 # Stream settings for the forms-flow-queue-init Job (queue-init-job.yaml).
 # A hook like the Job, so it exists before the Job reads it.
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ .Values.init.name }}
+  name: {{ .Values.init-job.name }}
   namespace: {{ include "common.names.namespace" . | quote }}
-  labels: {{- include "forms-flow-queue.labels" (dict "name" .Values.init.name "component" "queue-init" "context" $) | nindent 4 }}
+  labels: {{- include "forms-flow-queue.labels" (dict "name" .Values.init-job.name "component" "queue-init-job" "context" $) | nindent 4 }}
   annotations:
     helm.sh/hook: post-install,post-upgrade
     helm.sh/hook-weight: "-5"
     helm.sh/hook-delete-policy: before-hook-creation
 data:
-  NATS_USER: "offline-setup"
+  NATS_USER: "{{ .Values.natsUser | quote }}"
   # 3 in production (one NATS pod per zone); 2 gives no protection.
   OFFLINE_NATS_REPLICAS: {{ $s.replicas | quote }}
   # When full, new forms are answered "busy" and stay on the device.

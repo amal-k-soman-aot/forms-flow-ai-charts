@@ -29,8 +29,8 @@ commonAnnotations: {}
 image:
   registry: docker.io
   repository: formsflow/forms-flow-objectstore-ee
-  tag: v7.3.1
-  pullPolicy: IfNotPresent
+  tag: v8.4.0
+  pullPolicy: Always
   ## the -ee images are private
   pullSecrets:
     - forms-flow-ai-auth
@@ -52,7 +52,7 @@ persistence:
 ## forms-flow-objectstore-init: bucket, clean-up rules, bridge and worker
 ## users (a Helm hook Job, after every install and upgrade of this chart).
 ## Runs /setup.sh from the image above unless init.image is set.
-init:
+init-job:
   enabled: true
   name: forms-flow-objectstore-init
   ## @param init.image Another image with /setup.sh and mc (empty: the image above)
@@ -271,7 +271,7 @@ resourcesPreset: "none"
 ## @param resources forms-flow-objectstore container requests and limits
 resources:
   requests: {cpu: 100m, memory: 256Mi}
-  limits: {memory: 1Gi}
+  limits: {cpu: 200m, memory: 1Gi}
 
 ## @section Service parameters (as forms-flow-api)
 service:

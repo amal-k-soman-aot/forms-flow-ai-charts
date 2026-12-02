@@ -507,6 +507,7 @@ autoscaling:
           value: 1
           periodSeconds: 300
 FormioJWTExpire: "240"
+ProjectName: "forms-flow-api"
 database:
   username: "postgres"
   password: "postgres"

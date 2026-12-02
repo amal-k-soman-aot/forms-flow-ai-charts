@@ -576,7 +576,7 @@ camunda:
   database:
     name: forms-flow-bpm
     port: 5432
-  historyLevel: auto
+  historyLevel: error
   securityOrigin: '*'
   logLevel: INFO
   HeaderSize: '32000'
